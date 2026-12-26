@@ -1,0 +1,83 @@
+expenses = []
+def add_expense():
+    name = input("Enter expense name: ")
+    amount = float(input("Enter amount: "))
+    expenses.append({"name": name, "amount": amount})
+    print("Expense added successfully!")
+def view_expenses():
+    if not expenses:
+        print("No expenses found.")
+    else:
+        print("\nYour Expenses:")
+        for expense in expenses:
+            print(expense["name"], "-", expense["amount"])
+def total_expense():
+    total = sum(item["amount"] for item in expenses)
+    print("Total Expense: Rs.", total)
+while True:
+    print("\n--- EXPENSE TRACKER ---")
+    print("1. Add Expense")
+    print("2. View Expenses")
+    print("3. Total Expense")
+    print("4. Exit")
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        add_expense()
+    elif choice == "2":
+        view_expenses()
+    elif choice == "3":
+        total_expense()
+    elif choice == "4":
+        print("Thank you for using Expense Tracker!")
+        break
+    else:
+        print("Invalid choice!")
+
+        OUTPUT:
+        --- EXPENSE TRACKER ---
+1. Add Expense
+2. View Expenses
+3. Total Expense
+4. Exit
+Enter your choice: 1
+Enter expense name: food
+Enter amount: 100
+Expense added successfully!
+
+--- EXPENSE TRACKER ---
+1. Add Expense
+2. View Expenses
+3. Total Expense
+4. Exit
+Enter your choice: 1
+Enter expense name: tavel
+Enter amount: 50
+Expense added successfully!
+
+--- EXPENSE TRACKER ---
+1. Add Expense
+2. View Expenses
+3. Total Expense
+4. Exit
+Enter your choice: 2
+
+Your Expenses:
+food - 100.0
+tavel - 50.0
+
+--- EXPENSE TRACKER ---
+1. Add Expense
+2. View Expenses
+3. Total Expense
+4. Exit
+Enter your choice: 3
+Total Expense: Rs. 150.0
+
+--- EXPENSE TRACKER ---
+1. Add Expense
+2. View Expenses
+3. Total Expense
+4. Exit
+Enter your choice: 4
+Thank you for using Expense Tracker!
+
